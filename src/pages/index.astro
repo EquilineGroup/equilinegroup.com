@@ -1,0 +1,175 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import EquilineLogo from '../components/EquilineLogo.astro';
+import { SITE } from '../data/site';
+import { DIVISIONS } from '../data/divisions';
+---
+
+<BaseLayout
+  title={`${SITE.brand} | ${SITE.legalName}`}
+  description={SITE.description}
+>
+  <!-- Hero Section -->
+  <section class="relative overflow-hidden border-b border-slate-800/70">
+    <div
+      class="pointer-events-none absolute inset-x-0 -top-24 mx-auto h-80 max-w-4xl rounded-full bg-blue-600/10 blur-3xl"
+      aria-hidden="true"
+    ></div>
+
+    <div class="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
+      <div class="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
+        <div class="lg:col-span-7">
+          <div class="inline-flex items-center gap-2 rounded-full border border-blue-500/30 bg-blue-500/10 px-3.5 py-1 font-mono text-xs uppercase tracking-widest text-blue-300">
+            <span class="h-1.5 w-1.5 rounded-full bg-blue-400"></span>
+            Parent Holding Entity
+          </div>
+          <h1 class="mt-6 text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl">
+            {SITE.legalName}
+          </h1>
+          <p class="mt-6 max-w-2xl text-lg leading-relaxed text-slate-300">
+            Operating as <strong class="font-semibold text-white">{SITE.dba}</strong>. Directed by {SITE.managingDirector}, we deploy disciplined capital, corporate governance, and modular technical architecture across computational AI, telecommunications, and physical infrastructure subsidiaries.
+          </p>
+
+          <div class="mt-8 flex flex-wrap items-center gap-4">
+            <a
+              href="#divisions"
+              class="rounded-lg bg-blue-600 px-6 py-3 font-mono text-xs font-semibold uppercase tracking-wider text-white transition-colors hover:bg-blue-500"
+            >
+              Explore Subsidiaries
+            </a>
+            <a
+              href="/contact"
+              class="rounded-lg border border-slate-700 bg-slate-900/70 px-6 py-3 font-mono text-xs font-semibold uppercase tracking-wider text-slate-200 transition-colors hover:border-slate-500 hover:text-white"
+            >
+              Initialize Contact Routing
+            </a>
+          </div>
+        </div>
+
+        <!-- Prominent Parent Brand Mark -->
+        <div class="flex justify-center lg:col-span-5 lg:justify-end">
+          <div class="eq-panel flex w-full max-w-md flex-col items-center rounded-2xl p-8 sm:p-10">
+            <EquilineLogo variant="group" size="hero" />
+            <div class="mt-6 w-full border-t border-slate-800 pt-5 text-center">
+              <p class="font-mono text-xs uppercase tracking-widest text-slate-400">
+                Managing Director
+              </p>
+              <p class="mt-1 text-base font-semibold text-white">{SITE.managingDirector}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Capital Management Services -->
+  <section class="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+    <div class="flex flex-col justify-between gap-4 border-b border-slate-800 pb-6 md:flex-row md:items-end">
+      <div>
+        <p class="font-mono text-xs uppercase tracking-widest text-blue-400">
+          Parent Mandate // Equiline Capital Management
+        </p>
+        <h2 class="mt-2 text-2xl font-bold text-white sm:text-3xl">
+          Governance &amp; Capital Architecture
+        </h2>
+      </div>
+      <p class="max-w-md text-sm text-slate-400">
+        Compartmentalized entity structure engineered for operational autonomy, strict fiduciary controls, and scalable subsidiary expansion.
+      </p>
+    </div>
+
+    <div class="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
+      {SITE.capitalServices.map((svc) => (
+        <div class="eq-panel rounded-xl p-6">
+          <span class="font-mono text-xs text-blue-400">{svc.code}</span>
+          <h3 class="mt-3 text-lg font-semibold text-white">{svc.title}</h3>
+          <p class="mt-3 text-sm leading-relaxed text-slate-400">{svc.description}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- Active Subsidiary Architecture -->
+  <section id="divisions" class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+    <div class="flex flex-col justify-between gap-4 border-b border-slate-800 pb-6 md:flex-row md:items-end">
+      <div>
+        <p class="font-mono text-xs uppercase tracking-widest text-blue-400">
+          Operating Entities // Active Portfolio
+        </p>
+        <h2 class="mt-2 text-2xl font-bold text-white sm:text-3xl">
+          Subsidiary Architecture
+        </h2>
+      </div>
+      <p class="font-mono text-xs text-slate-400">
+        {DIVISIONS.length} ACTIVE DIVISIONS REGISTERED
+      </p>
+    </div>
+
+    <div class="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-3">
+      {DIVISIONS.map((div) => (
+        <article class="eq-panel relative flex flex-col overflow-hidden rounded-xl p-8">
+          <div class:list={['absolute inset-x-0 top-0 h-1', div.borderTopClass]} />
+
+          <div class="mb-6 flex items-center justify-between">
+            <span class:list={['rounded border px-2.5 py-0.5 font-mono text-[11px] uppercase tracking-wider', div.badgeClass]}>
+              {div.code}
+            </span>
+            <span class="font-mono text-xs text-slate-500">ACTIVE</span>
+          </div>
+
+          <div class="mb-6 flex justify-center py-2">
+            <EquilineLogo variant={div.slug} size="md" />
+          </div>
+
+          <h3 class="text-xl font-bold text-white">{div.name}</h3>
+          <p class:list={['mt-1 font-mono text-xs', div.accentTextClass]}>
+            {div.principalTitle}: {div.principal}
+          </p>
+
+          <p class="mt-4 flex-grow text-sm leading-relaxed text-slate-400">
+            {div.summary}
+          </p>
+
+          <div class="mt-8 flex items-center justify-between border-t border-slate-800/80 pt-5">
+            <a
+              href={`/${div.slug}`}
+              class="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-white transition-colors hover:text-blue-400"
+            >
+              Division Brief
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+            <a
+              href={`/contact?division=${div.slug}`}
+              class="font-mono text-xs text-slate-400 transition-colors hover:text-white"
+            >
+              Route Inquiry
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- Direct Routing Callout -->
+  <section class="mx-auto max-w-7xl px-4 pt-16 sm:px-6 lg:px-8">
+    <div class="eq-panel flex flex-col items-start justify-between gap-6 rounded-2xl p-8 md:flex-row md:items-center md:p-10">
+      <div>
+        <p class="font-mono text-xs uppercase tracking-widest text-blue-400">
+          Unified Executive Dispatch
+        </p>
+        <h2 class="mt-2 text-2xl font-bold text-white">
+          Need to reach a specific division principal?
+        </h2>
+        <p class="mt-2 max-w-2xl text-sm text-slate-400">
+          Use the edge-authenticated routing terminal to transmit inquiries directly to Equiline Capital Management, Compute, Telecom, or Construction leadership.
+        </p>
+      </div>
+      <a
+        href="/contact"
+        class="shrink-0 rounded-lg bg-blue-600 px-6 py-3.5 font-mono text-xs font-semibold uppercase tracking-wider text-white transition-colors hover:bg-blue-500"
+      >
+        Open Routing Terminal
+      </a>
+    </div>
+  </section>
+</BaseLayout>

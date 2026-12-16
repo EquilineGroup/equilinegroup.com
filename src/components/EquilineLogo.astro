@@ -1,0 +1,131 @@
+---
+export interface Props {
+  variant?: 'group' | 'compute' | 'telecom' | 'construction';
+  size?: 'sm' | 'md' | 'lg' | 'hero';
+  class?: string;
+}
+
+const { variant = 'group', size = 'md', class: className = '' } = Astro.props;
+
+const palettes = {
+  group: {
+    subtitle: 'GROUP',
+    dark: '#1e3a8a',
+    mid: '#3b82f6',
+    bright: '#93c5fd',
+    glow: 'rgba(59, 130, 246, 0.35)',
+    subColor: '#93c5fd',
+    subSize: 14,
+    subTrack: 7.5,
+  },
+  compute: {
+    subtitle: 'COMPUTE',
+    dark: '#065f46',
+    mid: '#10b981',
+    bright: '#6ee7b7',
+    glow: 'rgba(16, 185, 129, 0.35)',
+    subColor: '#6ee7b7',
+    subSize: 14,
+    subTrack: 6.5,
+  },
+  telecom: {
+    subtitle: 'TELECOM',
+    dark: '#4c1d95',
+    mid: '#8b5cf6',
+    bright: '#c4b5fd',
+    glow: 'rgba(139, 92, 246, 0.35)',
+    subColor: '#c4b5fd',
+    subSize: 14,
+    subTrack: 6.5,
+  },
+  construction: {
+    subtitle: 'CONSTRUCTION',
+    dark: '#9a3412',
+    mid: '#f97316',
+    bright: '#fdba74',
+    glow: 'rgba(249, 115, 22, 0.35)',
+    subColor: '#fdba74',
+    subSize: 12,
+    subTrack: 4.2,
+  },
+} as const;
+
+const sizes = {
+  sm: 'w-40',
+  md: 'w-56',
+  lg: 'w-72',
+  hero: 'w-full max-w-[440px]',
+} as const;
+
+const p = palettes[variant];
+const uid = `${variant}-${Math.random().toString(36).slice(2, 8)}`;
+---
+
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 430 116"
+  role="img"
+  aria-label={`Equiline ${p.subtitle} Logo`}
+  class:list={[sizes[size], 'h-auto select-none', className]}
+  style={`filter: drop-shadow(0 8px 20px ${p.glow});`}
+>
+  <defs>
+    <linearGradient id={`ribbon-${uid}`} x1="0%" y1="90%" x2="100%" y2="10%">
+      <stop offset="0%" stop-color={p.dark} />
+      <stop offset="52%" stop-color={p.mid} />
+      <stop offset="100%" stop-color={p.bright} />
+    </linearGradient>
+    <linearGradient id={`silver-${uid}`} x1="15%" y1="100%" x2="95%" y2="5%">
+      <stop offset="0%" stop-color="#475569" />
+      <stop offset="45%" stop-color="#e2e8f0" />
+      <stop offset="75%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#94a3b8" />
+    </linearGradient>
+  </defs>
+
+  <!-- Left geometric anchor bar -->
+  <path
+    d="M 14 100 L 42 78 L 88 78 L 102 100 Z"
+    fill={`url(#ribbon-${uid})`}
+    opacity="0.92"
+  />
+
+  <!-- Main EQUILINE wordmark -->
+  <text
+    x="36"
+    y="64"
+    fill="#f1f5f9"
+    font-family="Inter, system-ui, -apple-system, sans-serif"
+    font-size="46"
+    font-weight="800"
+    letter-spacing="3.5"
+  >
+    EQUILINE
+  </text>
+
+  <!-- Primary elongated Equiline curve ribbon -->
+  <path
+    d="M 88 56 C 78 78, 96 102, 158 102 C 254 102, 314 86, 360 44 C 382 24, 402 13, 424 6 C 396 23, 374 46, 348 70 C 308 106, 244 112, 154 110 C 102 109, 70 90, 82 56 Z"
+    fill={`url(#ribbon-${uid})`}
+  />
+
+  <!-- Brushed metallic silver highlight ribbon -->
+  <path
+    d="M 94 60 C 86 79, 104 96, 160 96 C 248 96, 306 82, 350 44 C 372 25, 392 15, 416 9 C 390 25, 368 46, 340 68 C 298 99, 238 104, 156 103 C 110 102, 84 85, 94 60 Z"
+    fill={`url(#silver-${uid})`}
+    opacity="0.82"
+  />
+
+  <!-- Division subtitle -->
+  <text
+    x="114"
+    y="88"
+    fill={p.subColor}
+    font-family="JetBrains Mono, ui-monospace, monospace"
+    font-size={p.subSize}
+    font-weight="600"
+    letter-spacing={p.subTrack}
+  >
+    {p.subtitle}
+  </text>
+</svg>

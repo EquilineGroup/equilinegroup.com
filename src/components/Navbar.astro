@@ -1,0 +1,88 @@
+---
+import EquilineLogo from './EquilineLogo.astro';
+import { DIVISIONS } from '../data/divisions';
+
+const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
+
+const navLinks = [
+  { href: '/', label: 'Overview' },
+  ...DIVISIONS.map((d) => ({ href: `/${d.slug}`, label: d.shortName })),
+  { href: '/contact', label: 'Routing Terminal' },
+];
+---
+
+<header class="sticky top-0 z-50 border-b border-slate-800/80 bg-[#060911]/85 backdrop-blur-md">
+  <div class="mx-auto flex h-20 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+    <a href="/" class="flex items-center focus:outline-none" aria-label="Equiline Group Home">
+      <EquilineLogo variant="group" size="sm" />
+    </a>
+
+    <!-- Desktop Navigation -->
+    <nav class="hidden items-center gap-1 md:flex" aria-label="Primary Navigation">
+      {navLinks.map((link) => {
+        const isActive = currentPath === link.href;
+        return (
+          <a
+            href={link.href}
+            class:list={[
+              'rounded-md px-3.5 py-2 text-sm font-medium transition-colors',
+              isActive
+                ? 'bg-slate-800/80 text-white'
+                : 'text-slate-300 hover:bg-slate-900 hover:text-white',
+            ]}
+            aria-current={isActive ? 'page' : undefined}
+          >
+            {link.label}
+          </a>
+        );
+      })}
+    </nav>
+
+    <!-- Mobile Menu Toggle -->
+    <button
+      id="mobileMenuToggle"
+      type="button"
+      class="inline-flex items-center justify-center rounded-md border border-slate-800 p-2 text-slate-300 hover:border-slate-700 hover:text-white md:hidden"
+      aria-controls="mobileMenu"
+      aria-expanded="false"
+      aria-label="Toggle navigation menu"
+    >
+      <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- Mobile Navigation Drawer -->
+  <div id="mobileMenu" class="hidden border-t border-slate-800/80 bg-[#060911] md:hidden">
+    <nav class="space-y-1 px-4 py-4" aria-label="Mobile Navigation">
+      {navLinks.map((link) => {
+        const isActive = currentPath === link.href;
+        return (
+          <a
+            href={link.href}
+            class:list={[
+              'block rounded-md px-3 py-2.5 text-sm font-medium transition-colors',
+              isActive
+                ? 'bg-slate-800/80 text-white'
+                : 'text-slate-300 hover:bg-slate-900 hover:text-white',
+            ]}
+          >
+            {link.label}
+          </a>
+        );
+      })}
+    </nav>
+  </div>
+</header>
+
+<script>
+  const toggleBtn = document.getElementById('mobileMenuToggle');
+  const menu = document.getElementById('mobileMenu');
+  if (toggleBtn && menu) {
+    toggleBtn.addEventListener('click', () => {
+      const isHidden = menu.classList.toggle('hidden');
+      toggleBtn.setAttribute('aria-expanded', String(!isHidden));
+    });
+  }
+</script>

@@ -1,0 +1,222 @@
+---
+import { DIVISIONS } from '../data/divisions';
+
+export interface Props {
+  defaultDivision?: string;
+}
+
+const { defaultDivision = 'parent' } = Astro.props;
+const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
+---
+
+<div class="eq-panel rounded-xl p-6 sm:p-8">
+  <div class="mb-6 border-b border-slate-800 pb-5">
+    <p class="font-mono text-xs uppercase tracking-widest text-blue-400">
+      API // /api/route-inquiry
+    </p>
+    <h2 class="mt-2 text-2xl font-bold text-white">Unified Communication Routing</h2>
+    <p class="mt-2 text-sm text-slate-400">
+      Select the target entity below. Payloads are validated at Cloudflare&rsquo;s edge and dispatched directly to the designated managing principal.
+    </p>
+  </div>
+
+  <form id="routingForm" class="space-y-5" data-default-division={defaultDivision}>
+    <div>
+      <label for="divisionSelector" class="mb-2 block font-mono text-xs font-medium uppercase tracking-wider text-slate-300">
+        Target Division
+      </label>
+      <select
+        id="divisionSelector"
+        name="division"
+        class="w-full rounded-lg border border-slate-700 bg-[#070b14] px-4 py-3 text-sm text-white focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
+      >
+        <option value="parent">Equiline Capital Management LLC / Parent Entity (Keith Hall Barnett)</option>
+        {DIVISIONS.map((div) => (
+          <option value={div.slug}>
+            {div.name} ({div.principal})
+          </option>
+        ))}
+      </select>
+    </div>
+
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+      <div>
+        <label for="senderName" class="mb-2 block font-mono text-xs font-medium uppercase tracking-wider text-slate-300">
+          Sender Name *
+        </label>
+        <input
+          id="senderName"
+          name="senderName"
+          type="text"
+          required
+          maxlength="120"
+          placeholder="Full name"
+          class="w-full rounded-lg border border-slate-700 bg-[#070b14] px-4 py-3 text-sm text-white placeholder-slate-500 focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
+        />
+      </div>
+
+      <div>
+        <label for="senderEmail" class="mb-2 block font-mono text-xs font-medium uppercase tracking-wider text-slate-300">
+          Return Email *
+        </label>
+        <input
+          id="senderEmail"
+          name="senderEmail"
+          type="email"
+          required
+          maxlength="254"
+          placeholder="name@organization.com"
+          class="w-full rounded-lg border border-slate-700 bg-[#070b14] px-4 py-3 text-sm text-white placeholder-slate-500 focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
+        />
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+      <div>
+        <label for="organization" class="mb-2 block font-mono text-xs font-medium uppercase tracking-wider text-slate-300">
+          Organization (Optional)
+        </label>
+        <input
+          id="organization"
+          name="organization"
+          type="text"
+          maxlength="120"
+          placeholder="Company or entity"
+          class="w-full rounded-lg border border-slate-700 bg-[#070b14] px-4 py-3 text-sm text-white placeholder-slate-500 focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
+        />
+      </div>
+
+      <div>
+        <label for="subject" class="mb-2 block font-mono text-xs font-medium uppercase tracking-wider text-slate-300">
+          Subject *
+        </label>
+        <input
+          id="subject"
+          name="subject"
+          type="text"
+          required
+          maxlength="160"
+          placeholder="Brief inquiry topic"
+          class="w-full rounded-lg border border-slate-700 bg-[#070b14] px-4 py-3 text-sm text-white placeholder-slate-500 focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
+        />
+      </div>
+    </div>
+
+    <!-- Hidden bot honeypot -->
+    <div class="hidden" aria-hidden="true">
+      <label for="website">Website</label>
+      <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
+    </div>
+
+    <div>
+      <label for="message" class="mb-2 block font-mono text-xs font-medium uppercase tracking-wider text-slate-300">
+        Transmission Payload *
+      </label>
+      <textarea
+        id="message"
+        name="message"
+        rows="5"
+        required
+        minlength="10"
+        maxlength="5000"
+        placeholder="Provide project parameters, partnership details, or corporate inquiry..."
+        class="w-full rounded-lg border border-slate-700 bg-[#070b14] px-4 py-3 text-sm text-white placeholder-slate-500 focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
+      ></textarea>
+    </div>
+
+    {turnstileSiteKey && (
+      <div class="cf-turnstile" data-sitekey={turnstileSiteKey} data-theme="dark"></div>
+    )}
+
+    <button
+      id="submitBtn"
+      type="submit"
+      class="w-full rounded-lg bg-blue-600 px-5 py-3.5 font-mono text-sm font-semibold uppercase tracking-wider text-white transition-colors hover:bg-blue-500 disabled:cursor-not-allowed disabled:opacity-50"
+    >
+      Initialize Routing
+    </button>
+  </form>
+
+  <!-- Live Telemetry Output -->
+  <div
+    id="routingConsole"
+    class="mt-6 hidden rounded-lg border border-slate-800 bg-[#05080f] p-4 font-mono text-xs leading-relaxed"
+    role="status"
+    aria-live="polite"
+  >
+    <pre id="consoleOutput" class="whitespace-pre-wrap"></pre>
+  </div>
+</div>
+
+{turnstileSiteKey && (
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+)}
+
+<script>
+  const form = document.getElementById('routingForm') as HTMLFormElement | null;
+  const selector = document.getElementById('divisionSelector') as HTMLSelectElement | null;
+  const submitBtn = document.getElementById('submitBtn') as HTMLButtonElement | null;
+  const consoleBox = document.getElementById('routingConsole');
+  const outputEl = document.getElementById('consoleOutput');
+
+  if (form && selector) {
+    // Allow pre-selection via ?division=compute|telecom|construction|parent
+    const params = new URLSearchParams(window.location.search);
+    const requested = params.get('division') || form.dataset.defaultDivision || 'parent';
+    if ([...selector.options].some((opt) => opt.value === requested)) {
+      selector.value = requested;
+    }
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!submitBtn || !consoleBox || !outputEl) return;
+
+      submitBtn.disabled = true;
+      consoleBox.classList.remove('hidden');
+      outputEl.className = 'whitespace-pre-wrap text-blue-400';
+      outputEl.textContent = '> Establishing encrypted TLS session with edge router...';
+
+      const formData = new FormData(form);
+      const payload = {
+        division: String(formData.get('division') || ''),
+        senderName: String(formData.get('senderName') || ''),
+        senderEmail: String(formData.get('senderEmail') || ''),
+        organization: String(formData.get('organization') || ''),
+        subject: String(formData.get('subject') || ''),
+        message: String(formData.get('message') || ''),
+        website: String(formData.get('website') || ''),
+        turnstileToken: String(formData.get('cf-turnstile-response') || ''),
+      };
+
+      try {
+        const res = await fetch('/api/route-inquiry', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        const data = await res.json();
+
+        if (!res.ok || !data.ok) {
+          throw new Error(data.error || 'Routing transmission rejected.');
+        }
+
+        outputEl.className = 'whitespace-pre-wrap text-emerald-400';
+        outputEl.textContent = [
+          '> Transmission verified [200 OK]',
+          `> Target Division : ${data.division}`,
+          `> Managing Node   : ${data.routedTo}`,
+          `> Reference ID    : ${data.referenceId}`,
+        ].join('
+');
+        form.reset();
+        selector.value = payload.division;
+      } catch (err) {
+        const msg = err instanceof Error ? err.message : 'Unexpected network error.';
+        outputEl.className = 'whitespace-pre-wrap text-rose-400';
+        outputEl.textContent = `> Routing fault: ${msg}`;
+      } finally {
+        submitBtn.disabled = false;
+      }
+    });
+  }
+</script>

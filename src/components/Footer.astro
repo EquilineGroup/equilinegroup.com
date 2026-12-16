@@ -1,0 +1,60 @@
+---
+import EquilineLogo from './EquilineLogo.astro';
+import { SITE } from '../data/site';
+import { DIVISIONS } from '../data/divisions';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="mt-24 border-t border-slate-800/80 bg-[#04070d]">
+  <div class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 gap-10 md:grid-cols-4">
+      <div class="md:col-span-2">
+        <EquilineLogo variant="group" size="sm" />
+        <p class="mt-4 max-w-md text-sm leading-relaxed text-slate-400">
+          {SITE.legalName} (d/b/a {SITE.dba}) directs strategic capital allocation, corporate governance, and shared technical architecture across its operating subsidiaries.
+        </p>
+        <p class="mt-3 font-mono text-xs text-slate-500">
+          MANAGING DIRECTOR: {SITE.managingDirector.toUpperCase()} // {SITE.location.toUpperCase()}
+        </p>
+      </div>
+
+      <div>
+        <h3 class="font-mono text-xs font-semibold uppercase tracking-widest text-slate-300">
+          Active Divisions
+        </h3>
+        <ul class="mt-4 space-y-2.5 text-sm text-slate-400">
+          {DIVISIONS.map((div) => (
+            <li>
+              <a href={`/${div.slug}`} class="transition-colors hover:text-white">
+                {div.name}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="font-mono text-xs font-semibold uppercase tracking-widest text-slate-300">
+          Corporate Portal
+        </h3>
+        <ul class="mt-4 space-y-2.5 text-sm text-slate-400">
+          <li>
+            <a href="/" class="transition-colors hover:text-white">Parent Overview</a>
+          </li>
+          <li>
+            <a href="/contact" class="transition-colors hover:text-white">Unified Routing Terminal</a>
+          </li>
+          <li>
+            <a href="/telecom#attn2data" class="transition-colors hover:text-white">Attention to Data (Attn2Data)</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="mt-12 flex flex-col items-start justify-between gap-4 border-t border-slate-800/80 pt-6 text-xs text-slate-500 sm:flex-row sm:items-center">
+      <p>&copy; {year} {SITE.legalName}. All rights reserved.</p>
+      <p class="font-mono">EDGE DELIVERED // TLS STRICT</p>
+    </div>
+  </div>
+</footer>

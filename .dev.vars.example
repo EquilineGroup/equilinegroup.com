@@ -1,0 +1,5 @@
+# Copy to .dev.vars for local `npm run cf:dev` testing (never commit .dev.vars)
+RESEND_API_KEY=re_xxxxxxxxxxxxxxxxxxxxxxxxx
+
+# Optional: Cloudflare Turnstile secret key for bot verification
+# TURNSTILE_SECRET_KEY=0x4AAAAAAAxxxxxxxxxxxxxxxx
