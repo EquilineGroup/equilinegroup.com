@@ -161,8 +161,7 @@ export default {
           message,
         ]
           .filter(Boolean)
-          .join('
-'),
+          .join('\n'),
         html: `
           <div style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace; background:#060911; color:#e2e8f0; padding:24px; border-radius:10px; border:1px solid #1e293b;">
             <p style="color:#60a5fa; font-size:12px; margin:0 0 8px 0;">EQUILINE GROUP // EDGE ROUTED INQUIRY // ${escapeHtml(referenceId)}</p>

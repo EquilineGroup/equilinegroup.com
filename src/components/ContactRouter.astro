@@ -206,8 +206,7 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
           `> Target Division : ${data.division}`,
           `> Managing Node   : ${data.routedTo}`,
           `> Reference ID    : ${data.referenceId}`,
-        ].join('
-');
+        ].join('\n');
         form.reset();
         selector.value = payload.division;
       } catch (err) {

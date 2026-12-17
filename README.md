@@ -9,7 +9,7 @@ Multi-page, data-driven corporate portal for **Equiline Capital Management LLC (
 
 ## Local Development
 ```bash
-npm install
+npm install --ignore-scripts.       # Prevent wrangler execution
 npm run dev          # Astro dev server (UI preview)
 ```
 
